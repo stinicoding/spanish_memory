@@ -20,7 +20,12 @@ import { colors } from "../theme";
 const COLUMNS = 4;
 const FLIP_BACK_MS = 2000; // how long a wrong pair stays face up
 
-export default function GameScreen({ user, onShowLeaderboard, onLogout }) {
+export default function GameScreen({
+  user,
+  onShowMenu,
+  onShowLeaderboard,
+  onLogout,
+}) {
   const play = useSounds();
   const { width } = useWindowDimensions();
   const cardWidth = Math.min(110, (width - 32) / COLUMNS - 8);
@@ -142,9 +147,10 @@ export default function GameScreen({ user, onShowLeaderboard, onLogout }) {
       <Header
         title="Memoria Barcelona"
         subtitle={`Hola, ${user.name}`}
-        right={
+        actions={
           <>
-            <HeaderButton label="🏆" onPress={onShowLeaderboard} />
+            <HeaderButton label="Home" onPress={onShowMenu} />
+            <HeaderButton label="Leaderboard" onPress={onShowLeaderboard} />
             <HeaderButton label="Logout" onPress={onLogout} />
           </>
         }

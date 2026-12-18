@@ -7,7 +7,7 @@ import { colors } from "../theme";
 
 const MEDALS = ["🥇", "🥈", "🥉"];
 
-export default function LeaderboardScreen({ user, onBack }) {
+export default function LeaderboardScreen({ user, onBack, onShowMenu }) {
   const [rows, setRows] = useState(null);
   const [error, setError] = useState("");
   const [refreshing, setRefreshing] = useState(false);
@@ -31,7 +31,10 @@ export default function LeaderboardScreen({ user, onBack }) {
 
   return (
     <View style={{ flex: 1 }}>
-      <Header title="Leaderboard" subtitle="Top 50 · best time per player" right={<HeaderButton label="Play" onPress={onBack} />} />
+      <Header title="Leaderboard" subtitle="Top 50 · best time per player" right={<>
+        <HeaderButton label="Home" onPress={onShowMenu} />
+        <HeaderButton label="Play" onPress={onBack} />
+      </>} />
       {error ? <Text style={styles.error}>{error}</Text> : null}
       {!rows && !error ? <ActivityIndicator style={{ marginTop: 40 }} color={colors.sea} /> : (
         <FlatList

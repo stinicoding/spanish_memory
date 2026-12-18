@@ -26,7 +26,7 @@ router.post("/start", requireAuth, async (req, res) => {
     startedAt: new Date(),
   });
 
-  console.log("game:", game.wordIds.map((id) => id.toString()).join(", "));
+  //console.log("game:", game.wordIds.map((id) => id.toString()).join(", "));
 
   res.status(201).json({
     gameId: game._id,

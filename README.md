@@ -12,7 +12,7 @@ spanisch-memory/
     src/components/Mosaic.js   trencadís pattern and panot flower as SVG
     src/components/MemoryCard.js   card with flip animation and ? button
     src/components/WordInfoModal.js explanation in Spanish + country variants
-    src/screens/               login, game, leaderboard
+    src/screens/               login, start (greeting + menu), game, leaderboard
     assets/sounds/             flip, match, miss, win (self-made, free to use)
   server/   Express API
     src/models/                User, Word, Game
